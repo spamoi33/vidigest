@@ -2,6 +2,8 @@
 web-ext-artifacts/
 *.zip
 *.xpi
+# Upload state kept by web-ext sign
+.amo-upload-uuid
 
 # Node (if web-ext or tooling is installed locally)
 node_modules/
