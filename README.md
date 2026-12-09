@@ -26,7 +26,7 @@
 ## Features
 
 - **Download the transcript** of any video that has captions, as a `.txt` file. No account and no setup.
-- **Summarize it** in three lengths (short, medium, long), always starting with a two-line TL;DR followed by the key points.
+- **Summarize it** in three lengths (short, medium, long), always starting with a two-line TL;DR followed by the key points. The video pauses when the summary is ready, so you can read it in peace (can be turned off in the settings).
 - **Choose the summary language**: your browser's language, the video's language, or a fixed language.
 - **Pick your AI provider**: Google Gemini, Mistral AI, Infomaniak AI Services, a local Ollama server, or any OpenAI-compatible service.
 - **Keep a history** of your last 50 summaries, with a link to each video and a Markdown export (handy for Obsidian or Notion).
@@ -115,7 +115,7 @@ manifest.json        Extension manifest (Manifest V3)
 content.js           Reads the transcript panel on YouTube pages
 speech.js            Read aloud with system voices (shared by content.js and the popup)
 popup.html / .js     Toolbar popup: download, summarize, history
-options.html / .js   AI provider, summary language and read-aloud settings
+options.html / .js   AI provider, summary, pause and read-aloud settings
 providers.js         AI providers, settings storage, shared helpers
 _locales/            Interface translations (en, fr)
 icons/               Extension icons (SVG source + PNG sizes)
@@ -175,6 +175,7 @@ Vidigest est une extension Firefox qui télécharge le transcript d'une vidéo e
 
 - **Installation** : depuis les [modules complémentaires Firefox](https://addons.mozilla.org/firefox/addon/vidigest/), ou en chargeant `manifest.json` dans `about:debugging` pour tester.
 - **Configuration** : au premier clic sur « Résumer », la page d'options s'ouvre. Choisis un fournisseur (Gemini, Mistral AI, Infomaniak, Ollama en local ou tout service compatible OpenAI), renseigne ta clé, puis clique sur « Enregistrer et tester ».
+- **Pause** : la vidéo se met en pause dès que le résumé est prêt, pour le lire tranquillement. L'option se désactive dans les réglages, section Résumé.
 - **Écoute** : le bouton « Écouter » lit le résumé avec les voix de ton système. Dans les options, tu peux lancer la lecture automatiquement dès que le résumé est prêt (le TL;DR seul ou tout le résumé), et choisir la voix, la vitesse, la hauteur et le volume. La vidéo se met en pause et la lecture continue même popup fermée. Sous Windows 11, voir [Voix naturelles sous Windows 11](#voix-naturelles-sous-windows-11).
 - **Confidentialité** : aucun serveur, aucune collecte. Le transcript n'est envoyé qu'au fournisseur choisi, et seulement quand tu cliques sur « Résumer ». La lecture à voix haute se fait sur ton ordinateur. Voir la [politique de confidentialité](privacy.fr.html).
 - **Contribuer** : les signalements de bugs, les traductions et les pull requests sont les bienvenus.
