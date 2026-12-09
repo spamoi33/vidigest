@@ -321,7 +321,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!tab || !tab.url || !tab.url.includes("youtube.com/watch")) {
       throw new Error(t("errNotVideoPage"));
     }
-    return browser.tabs.sendMessage(tab.id, { action: "getTranscript" });
+    const transcript = await browser.tabs.sendMessage(tab.id, { action: "getTranscript" });
+    return { ...transcript, tabId: tab.id };
   }
 
   downloadBtn.addEventListener("click", async () => {
@@ -355,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const { text, title, videoId } = await getTranscriptFromActiveTab();
+      const { text, title, videoId, tabId } = await getTranscriptFromActiveTab();
 
       status.textContent = t("statusSummarizing", [cfg.label]);
       const level = getSelectedLevel();
@@ -364,6 +365,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       status.textContent = "";
       setHtml(result, markdownToHtml(summary));
+      // Met la vidéo en pause pour lire le résumé tranquillement (l'onglet
+      // d'origine, même si on en a changé pendant la génération).
+      const { [PAUSE_ON_SUMMARY_KEY]: pause = true } = await browser.storage.local.get(PAUSE_ON_SUMMARY_KEY);
+      if (pause) sendToTab(tabId, { action: "pauseVideo" });
 
       const mdLink = document.createElement("a");
       mdLink.href = "#";

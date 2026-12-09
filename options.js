@@ -83,6 +83,17 @@ async function setupSummaryLanguage() {
   });
 }
 
+// Case "Mettre la vidéo en pause", enregistrée dès qu'elle change.
+async function setupPauseOnSummary() {
+  const checkbox = $("pauseOnSummary");
+  const { [PAUSE_ON_SUMMARY_KEY]: current = true } = await browser.storage.local.get(PAUSE_ON_SUMMARY_KEY);
+  checkbox.checked = current;
+  checkbox.addEventListener("change", async () => {
+    await browser.storage.local.set({ [PAUSE_ON_SUMMARY_KEY]: checkbox.checked });
+    showToast(t("toastPauseSaved"), "ok", 2000);
+  });
+}
+
 // Réglages de lecture à voix haute, enregistrés à chaque changement ; la popup
 // les relit à chaque lecture.
 async function setupSpeech() {
@@ -217,6 +228,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.title = t("optPageTitle");
   $("privacy-link").href = t("privacyFile");
   setupSummaryLanguage();
+  setupPauseOnSummary();
   setupSpeech();
   settings = await loadSettings();
   $("provider").value = settings.provider;

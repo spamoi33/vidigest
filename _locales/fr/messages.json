@@ -219,6 +219,12 @@
   "langVideo": {
     "message": "Même langue que la vidéo"
   },
+  "optPauseOnSummary": {
+    "message": "Mettre la vidéo en pause quand le résumé est prêt"
+  },
+  "toastPauseSaved": {
+    "message": "✓ Réglage enregistré"
+  },
   "toastLangSaved": {
     "message": "✓ Langue du résumé enregistrée"
   },

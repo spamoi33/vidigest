@@ -5,6 +5,7 @@
 
 const SETTINGS_KEY = "aiSettings";
 const SUMMARY_LANG_KEY = "summaryLanguage";
+const PAUSE_ON_SUMMARY_KEY = "pauseOnSummary"; // booléen, vrai par défaut
 // Langues proposées pour le résumé (en plus de "navigateur" et "même langue que la vidéo")
 const SUMMARY_LANGUAGES = ["en", "fr", "es", "de", "it", "pt", "nl", "pl", "ja", "zh"];
 
